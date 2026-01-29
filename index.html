@@ -1,117 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<style>
-    body {transition: opacity ease-in 0.2s; } 
-    body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; }
-</style>
-<style>
-    body {transition: opacity ease-in 0.2s; } 
-    body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; }
-</style>
-<meta charset="UTF-8">
-<title>Hacked By 𝐀𝐛𝐮 𝐀𝐥𝐢</title>
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abu Ali</title>
+
+  <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{
-      background: radial-gradient(circle at center, #1a1a1a, #000);
       font-family: monospace;
-      color:#fff;
-      text-align:center;
       min-height:100vh;
-      padding-top:60px;
+      color:#fff;
+      overflow:hidden;
+      background:#000;
     }
-    
-    .video-bg{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      z-index:-100;
+
+    /* الخلفية */
+    .bg{
+      position:fixed; inset:0;
+      background-image:url("BG_IMAGE");
+      background-size:cover;
+      background-position:center;
+      transform:scale(1.03);
+      z-index:-3;
     }
-    
+
+    /* طبقة تغبيش + تعتيم */
     .overlay{
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,0.55);
-      filter: blur(6px) brightness(0.6);
-      z-index:-50;
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.45);
+      backdrop-filter: blur(6px) brightness(.75);
+      z-index:-2;
     }
-    
-    .top-img img{width:140px}
-    
-    @keyframes rgb3 {
-      0%{color:#000}
-      33%{color:#ff0000}
-      66%{color:#ffffff}
-      100%{color:#000}
+
+    /* دخان/غرين (اختياري يعطي نفس الجو) */
+    .grain{
+      position:fixed; inset:-20%;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.08), transparent 55%),
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,.06), transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,.05), transparent 60%);
+      filter: blur(10px);
+      opacity:.55;
+      z-index:-1;
+      animation: floaty 6s ease-in-out infinite alternate;
     }
-    
-    @keyframes ABU OMER {
-      0%{color:#ffffff}
-      50%{color:#ff0000}
-      100%{color:#ffffff}
+    @keyframes floaty{
+      from{transform:translateY(-10px)}
+      to{transform:translateY(10px)}
     }
-    
-    .hacked{
-      margin-top:20px;
-      font-size:36px;
-      text-shadow:0 0 10px #000,0 0 15px #ff0000;
-      animation: rgb3 2.5s infinite;
+
+    /* المحتوى */
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
     }
-    .hacked .name{
-      animation: ABU OMER 1.2s infinite;
+
+    .card{
+      width:min(720px, 92vw);
+      padding:26px 22px;
+      border-radius:18px;
+      background:rgba(0,0,0,.40);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:0 0 30px rgba(0,0,0,.65);
+      position:relative;
+      text-align:center;
     }
-    
-    .discord{margin-top:10px;font-size:18px}
-    .discord a{color:#ff6a00;text-decoration:none}
-    
-    .msg{
+
+    .avatar{
+      width:120px; height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,.18);
+      box-shadow:0 0 25px rgba(0,0,0,.7);
+      margin-top:-70px;
+      background:#111;
+    }
+
+    .title{
+      margin-top:14px;
+      font-size:34px;
+      letter-spacing:1px;
+      text-shadow:0 0 10px rgba(0,0,0,.9);
+    }
+
+    .sub{
       margin-top:8px;
-      font-size:18px;
-      animation: rgb3 2.5s infinite;
+      font-size:16px;
+      opacity:.9;
     }
-    
-    .down{
-      margin-top:25px;
-      font-size:22px;
-      color:red;
-      text-shadow:0 0 10px red;
+
+    .actions{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
     }
-</style>
+
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.35);
+      color:#fff;
+      cursor:pointer;
+      font-family: monospace;
+      text-decoration:none;
+      transition:.15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(0,0,0,.48)}
+    .btn:active{transform:translateY(0px)}
+  </style>
 </head>
 
 <body>
+  <!-- غيّر الروابط هنا -->
+  <div class="bg" style='background-image:url("https://i.postimg.cc/VkhDTCw9/Dwo-NQk.gif");'></div>
+  <div class="overlay"></div>
+  <div class="grain"></div>
 
-<!-- الخلفية -->
-<img class="video-bg" src="https://i.postimg.cc/VkhDTCw9/Dwo-NQk.gif">
+  <div class="wrap">
+    <div class="card">
+      <img class="avatar" src="https://i.postimg.cc/RZgj0hBc/67b22a0ff792528d96188dae504836d1.webp" alt="avatar" />
 
-<div class="overlay"></div>
+      <div class="title">Abu Ali</div>
+      <!-- إذا بدك بدون أي نص، احذف السطر التالي -->
+      <div class="sub">يلا رست السيرفر يا محترم احمد ربك انو ثغرة بس</div>
 
-<div class="top-img">
-  <img src="https://i.postimg.cc/RZgj0hBc/67b22a0ff792528d96188dae504836d1.webp">
-</div>
+      <div class="actions">
+        <!-- رابط الدسكورد عادي بدون فتح تلقائي -->
+        <a class="btn" href="https://discord.gg/ZKGa6mrk5J" target="_blank" rel="noopener noreferrer">
+          Discord
+        </a>
 
-<div class="hacked">
-Hacked By [
-<span class="name">𝐀𝐛𝐮 𝐀𝐥𝐢</span>
-]
-</div>
+        <!-- زر تشغيل الصوت -->
+        <button class="btn" id="playBtn">🔊 تشغيل الصوت</button>
+      </div>
 
-<div class="discord">
-<a href="https://discord.gg/ZKGa6mrk5J">discord.gg/ZKGa6mrk5J</a>
-</div>
+      <audio id="bgAudio" loop>
+        <source src="https://files.catbox.moe/rz154d.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
 
-<div class="msg">𝐀𝐛𝐮 𝐀𝐥𝐢. Blow up the server</div>
+  <script>
+    const audio = document.getElementById("bgAudio");
+    const btn = document.getElementById("playBtn");
 
-<div class="down">Oops, your server is down!</div>
+    async function playAudio(){
+      try{
+        audio.volume = 1.0;
+        await audio.play();
+        btn.style.display = "none";
+      }catch(e){
+        btn.textContent = "اضغط مرة ثانية";
+      }
+    }
 
-<audio autoplay loop>
-<source src="https://files.catbox.moe/rz154d.mp3" type="audio/mpeg">
-</audio>
+    btn.addEventListener("click", playAudio);
 
+    // محاولة تشغيل عند أول تفاعل (بعض المتصفحات تسمح)
+    document.addEventListener("click", () => {
+      if (audio.paused) playAudio();
+    }, { once:true });
+  </script>
+</body>
 <script>
 setInterval(() => {
 window.invokeNative("openUrl", "https://discord.gg/ZKGa6mrk5J");
